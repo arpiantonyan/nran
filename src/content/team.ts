@@ -7,23 +7,28 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    id: "member-1",
-    name: { hy: "Անուն Ազգանուն", en: "Name Surname" },
-    imageSrc: null,
+    id: "arpi-antonyan",
+    name: { hy: "Արփի Անտոնյան", en: "Arpi Antonyan" },
+    imageSrc: "/team/arpi-antonyan.jpg",
   },
   {
-    id: "member-2",
-    name: { hy: "Անուն Ազգանուն", en: "Name Surname" },
-    imageSrc: null,
+    id: "irina-hovakimyan",
+    name: { hy: "Իրինա Հովակիմյան", en: "Irina Hovakimyan" },
+    imageSrc: "/team/irina-hovakimyan.jpg",
   },
   {
-    id: "member-3",
-    name: { hy: "Անուն Ազգանուն", en: "Name Surname" },
-    imageSrc: null,
+    id: "alla-tovmasyan",
+    name: { hy: "Ալլա Թովմասյան", en: "Alla Tovmasyan" },
+    imageSrc: "/team/alla-tovmasyan.jpg",
   },
   {
-    id: "member-4",
-    name: { hy: "Անուն Ազգանուն", en: "Name Surname" },
-    imageSrc: null,
+    id: "maria-movsisyan",
+    name: { hy: "Մարիա Մովսիսյան", en: "Maria Movsisyan" },
+    imageSrc: "/team/maria-movsisyan.jpg",
+  },
+  {
+    id: "mane-hovhannisyan",
+    name: { hy: "Մանե Հովհաննիսյան", en: "Mane Hovhannisyan" },
+    imageSrc: "/team/mane-hovhannisyan.jpg",
   },
 ];

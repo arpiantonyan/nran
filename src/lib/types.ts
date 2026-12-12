@@ -12,9 +12,6 @@ export type DialectPin = {
 
 export type MapCopy = {
   lead: string;
-  closed: string;
-  open: string;
-  close: string;
   loading: string;
   empty: string;
   error: string;
@@ -35,6 +32,7 @@ export type NavLabels = {
   primary: string;
   about: string;
   map: string;
+  search: string;
   soon: string;
   openMenu: string;
   closeMenu: string;

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "@/components/about-section";
 import { Hero } from "@/components/hero";
 import { MapSection } from "@/components/map-section";
+import { SearchSection } from "@/components/search-section";
 import { getDictionary } from "@/lib/dictionaries";
 import { loadDialects, localizeDialect } from "@/lib/dialects";
 import { isLocale } from "@/lib/locales";
@@ -34,6 +35,7 @@ export default async function HomePage({
         dialects={dialects}
         soonLabel={dict.map.next}
       />
+      <SearchSection locale={locale} copy={dict.search} />
     </>
   );
 }

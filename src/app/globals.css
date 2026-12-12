@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f1e7;
-  --bg-deep: #e9dfd0;
-  --surface: #fffbf6;
-  --ink: #241c18;
-  --ink-soft: #5e534b;
-  --accent: #7a1b34;
-  --accent-deep: #5c1226;
-  --line: rgba(36, 28, 24, 0.14);
-  --seed: #c45b62;
-  --shadow: 0 18px 40px rgba(36, 28, 24, 0.12);
+  --bg: #fdf5e6;
+  --bg-deep: #e5d3b3;
+  --surface: #fffaf0;
+  --ink: #2a1614;
+  --ink-soft: #5c433a;
+  --accent: #8b1a28;
+  --accent-deep: #5b121c;
+  --line: rgba(42, 22, 20, 0.14);
+  --seed: #c0392b;
+  --leaf: #2d5a27;
+  --shadow: 0 18px 40px rgba(91, 18, 28, 0.14);
 }
 
 @theme inline {
@@ -23,6 +24,7 @@
   --color-accent-deep: var(--accent-deep);
   --color-line: var(--line);
   --color-seed: var(--seed);
+  --color-leaf: var(--leaf);
   --font-sans: var(--font-nran-sans), "Noto Sans Armenian", sans-serif;
   --font-serif: var(--font-nran-serif), "Noto Serif Armenian", serif;
 }
@@ -42,8 +44,9 @@ body {
   overflow-x: clip;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 70% 45% at 100% -10%, rgba(122, 27, 52, 0.08), transparent 55%),
-    radial-gradient(ellipse 50% 40% at -10% 15%, rgba(196, 148, 104, 0.28), transparent 50%);
+    radial-gradient(ellipse 70% 45% at 100% -10%, rgba(139, 26, 40, 0.1), transparent 55%),
+    radial-gradient(ellipse 50% 40% at -10% 15%, rgba(229, 211, 179, 0.55), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(45, 90, 39, 0.05), transparent 50%);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -115,7 +118,7 @@ section[id] {
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 251, 246, 0.7);
+  background: rgba(255, 250, 240, 0.7);
 }
 
 .team-card {
@@ -195,7 +198,7 @@ section[id] {
 }
 
 .nran-map .leaflet-control-attribution {
-  background: rgba(255, 251, 246, 0.92);
+  background: rgba(255, 250, 240, 0.92);
   color: var(--ink-soft);
   font-size: 0.7rem;
   max-width: 70%;

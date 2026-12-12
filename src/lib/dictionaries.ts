@@ -27,6 +27,25 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
   };
+  search: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    placeholder: string;
+    search: string;
+    badge: string;
+    meaning: string;
+    literary: string;
+    audio: string;
+    audioMissing: string;
+    explore: string;
+    hideAi: string;
+    verify: string;
+    empty: string;
+    notFound: string;
+    tryWords: string;
+    aiLabel: string;
+  };
   soon: {
     eyebrow: string;
     title: string;
@@ -60,6 +79,7 @@ const hy: Dictionary = {
     primary: "Հիմնական",
     about: "Նռանի մասին",
     map: "Քարտեզ",
+    search: "Որոնում",
     soon: "Շուտով",
     openMenu: "Բացել ընտրացանկը",
     closeMenu: "Փակել ընտրացանկը",
@@ -85,10 +105,6 @@ const hy: Dictionary = {
     eyebrow: "Լսել տեղից",
     title: "Քարտեզ",
     lead: "Ամեն կետ մի բարբառ է։ Բացեք քարտը և լսեք ձայնագրությունը։",
-    closed:
-      "Քարտեզը փակ է, որպեսզի էջը մնա թեթև։ Բացեք այն, երբ ուզենաք տեսնել կետերն ու լսել ձայները։",
-    open: "Բացել քարտեզը",
-    close: "Փակել քարտեզը",
     loading: "Քարտեզը բեռնվում է…",
     empty: "Դեռ կետեր չկան։ Ավելացրեք տող բարբառների ցանկում։",
     error: "Բարբառների ցանկը չհաջողվեց կարդալ։",
@@ -100,9 +116,28 @@ const hy: Dictionary = {
     closeCard: "Փակել քարտը",
     audioMissing: "Այս ձայնագրության ֆայլը դեռ ձայնադարանում չէ։",
     audioError: "Ձայնագրությունը չհաջողվեց նվագարկել։",
-    testBadge: "Նմուշային ձայնագրություն",
+    testBadge: "Ձայնագրություն",
     noscript: "Քարտեզը բացելու համար պետք է JavaScript։",
     next: "Հաջորդ մասերը Շուտով էջում են։",
+  },
+  search: {
+    eyebrow: "Բառի որոնում",
+    title: "Որոնում",
+    lead: "Փնտրեք բարբառային բառ՝ տեսնելու իմաստը, գրական համարժեքը և AI-ով օգնված բացատրությունը։",
+    placeholder: "Օրինակ՝ ախչի",
+    search: "Որոնել",
+    badge: "Պատկերավոր օրինակ — ստուգման կարիք ունի",
+    meaning: "Իմաստ.",
+    literary: "Գրական.",
+    audio: "Ձայն.",
+    audioMissing: "դեռ հասանելի չէ",
+    explore: "Բացել AI-ով օգնված բացատրությունը",
+    hideAi: "Թաքցնել բացատրությունը",
+    verify: "Ստուգեք. AI-ը կարող է սխալվել — համեմատեք բառարանների և բարբառախոսների հետ։",
+    empty: "Մուտքագրեք բարբառային բառ՝ սկսելու համար։",
+    notFound: "Այս բառը դեռ հավաքածուում չէ։ Փորձեք նմուշային բառերից մեկը։",
+    tryWords: "Փորձեք.",
+    aiLabel: "AI-ով օգնված բացատրություն",
   },
   soon: {
     eyebrow: "Հաջորդը",
@@ -121,8 +156,8 @@ const hy: Dictionary = {
       },
       {
         id: "search",
-        title: "Բառի որոնում",
-        text: "Որոնում, որը բացատրում է բարբառային բառի ծագումն ու գործածությունը։",
+        title: "Ավելի լայն բառարան",
+        text: "Ավելի շատ բարբառային բառեր, ձայնագրություններ և ստուգված բացատրություններ։",
       },
       {
         id: "chat",
@@ -159,6 +194,7 @@ const en: Dictionary = {
     primary: "Main",
     about: "About Nran",
     map: "Map",
+    search: "Search",
     soon: "Coming soon",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -184,10 +220,6 @@ const en: Dictionary = {
     eyebrow: "Listen from a place",
     title: "Map",
     lead: "Each mark is a dialect. Open a card and play the recording.",
-    closed:
-      "The map stays closed so the page remains light. Open it when you want to see the marks and hear the voices.",
-    open: "Open the map",
-    close: "Close the map",
     loading: "The map is loading…",
     empty: "No places yet. Add a row to the dialect catalog.",
     error: "The dialect catalog could not be read.",
@@ -199,9 +231,28 @@ const en: Dictionary = {
     closeCard: "Close dialect card",
     audioMissing: "This recording file is not in the audio folder yet.",
     audioError: "The recording could not be played.",
-    testBadge: "Sample recording",
+    testBadge: "Recording",
     noscript: "JavaScript is required to open the interactive map.",
     next: "What comes next is on the Coming soon page.",
+  },
+  search: {
+    eyebrow: "Word lookup",
+    title: "Search",
+    lead: "Look up a dialect word to see its meaning, literary equivalent, and an AI-assisted explanation.",
+    placeholder: "Try ախչի",
+    search: "Search",
+    badge: "Illustrative — needs verification",
+    meaning: "Meaning:",
+    literary: "Literary:",
+    audio: "Audio:",
+    audioMissing: "not available yet",
+    explore: "Explore AI-assisted explanation",
+    hideAi: "Hide explanation",
+    verify: "Verify: AI may be wrong — check with dictionaries and dialect speakers.",
+    empty: "Enter a dialect word to begin.",
+    notFound: "That word is not in the sample set yet. Try one of the example words.",
+    tryWords: "Try:",
+    aiLabel: "AI-assisted explanation",
   },
   soon: {
     eyebrow: "Next",
@@ -220,8 +271,8 @@ const en: Dictionary = {
       },
       {
         id: "search",
-        title: "Search for a word",
-        text: "Search that explains the origin and usage of a dialect word.",
+        title: "A broader lexicon",
+        text: "More dialect words, recordings, and verified explanations.",
       },
       {
         id: "chat",

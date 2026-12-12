@@ -14,6 +14,7 @@ export function SiteFooter({ locale, siteName, footer, nav }: SiteFooterProps) {
   const links = [
     { href: `${home}#about`, label: nav.about },
     { href: `${home}#map`, label: nav.map },
+    { href: `${home}#search`, label: nav.search },
     { href: `${home}/coming-soon`, label: nav.soon },
   ];
 

@@ -40,6 +40,7 @@ export function SiteHeader({ locale, siteName, labels }: SiteHeaderProps) {
   const links = [
     { href: `${home}#about`, label: labels.about },
     { href: `${home}#map`, label: labels.map },
+    { href: `${home}#search`, label: labels.search },
     { href: `${home}/coming-soon`, label: labels.soon, current: pathname === `${home}/coming-soon` },
   ];
 
@@ -53,7 +54,7 @@ export function SiteHeader({ locale, siteName, labels }: SiteHeaderProps) {
       <div className="h-1 bg-accent" />
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
         <Link href={home} className="flex min-h-11 min-w-0 items-center gap-2.5 text-accent">
-          <Logo className="size-9 shrink-0" />
+          <Logo className="size-11 shrink-0 rounded-full sm:size-12" size={96} priority />
           <span className="display-type truncate text-2xl leading-none sm:text-3xl">{siteName}</span>
         </Link>
 

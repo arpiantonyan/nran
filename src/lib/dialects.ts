@@ -77,15 +77,22 @@ function parseCsv(text: string): string[][] {
   return rows.filter((cells) => cells.some((cell) => cell.trim().length > 0));
 }
 
-function audioStatus(audioField: string): { src: string; available: boolean } {
+function audioStatus(audioField: string): { src: string; available: boolean } | null {
+  if (!audioField.startsWith("audio/") || audioField.includes("\\") || audioField.includes("\0")) {
+    return null;
+  }
+
+  const name = audioField.slice("audio/".length);
+  if (!name || name.includes("/") || name.includes("..")) return null;
+  if (!/\.(mp3|wav|ogg|m4a)$/i.test(name)) return null;
+
   const publicAudio = path.resolve(process.cwd(), "public", "audio");
-  const resolved = path.resolve(process.cwd(), "public", audioField);
-  const insideAudio =
-    resolved === publicAudio || resolved.startsWith(`${publicAudio}${path.sep}`);
+  const resolved = path.resolve(publicAudio, name);
+  if (!resolved.startsWith(`${publicAudio}${path.sep}`)) return null;
 
   return {
-    src: `/${audioField}`,
-    available: insideAudio && fs.existsSync(resolved),
+    src: `/audio/${encodeURIComponent(name)}`,
+    available: fs.existsSync(resolved),
   };
 }
 
@@ -140,12 +147,11 @@ export function loadDialects(): DialectCatalog {
       console.warn(`Dialect row ${line}: longitude is not a decimal degree.`);
       return;
     }
-    if (!/^audio\/[A-Za-z0-9._-]+$/.test(record.audio)) {
-      console.warn(`Dialect row ${line}: audio must look like audio/name.wav`);
+    const audio = audioStatus(record.audio);
+    if (!audio) {
+      console.warn(`Dialect row ${line}: audio must be a file under audio/, like audio/name.mp3`);
       return;
     }
-
-    const audio = audioStatus(record.audio);
     if (!audio.available) {
       console.warn(`Dialect row ${line}: missing file public/${record.audio}`);
     }

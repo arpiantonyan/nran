@@ -12,12 +12,16 @@ type DialectMapProps = {
   copy: MapCopy;
 };
 
-const armeniaCenter: L.LatLngExpression = [40.15, 44.9];
-
 export function DialectMap({ dialects, copy }: DialectMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const selected = dialects.find((dialect) => dialect.id === selectedId) ?? null;
+  const bounds = useMemo(() => {
+    if (dialects.length === 0) return null;
+    return L.latLngBounds(
+      dialects.map((dialect) => [dialect.latitude, dialect.longitude] as [number, number]),
+    );
+  }, [dialects]);
 
   function closeCard() {
     const id = selectedId;
@@ -25,16 +29,16 @@ export function DialectMap({ dialects, copy }: DialectMapProps) {
     if (id) chipRefs.current[id]?.focus();
   }
 
-  if (dialects.length === 0) {
+  if (dialects.length === 0 || bounds === null) {
     return <p className="rounded-3xl bg-surface px-5 py-10 text-center font-serif text-lg">{copy.empty}</p>;
   }
 
   return (
     <div>
-      <div className="nran-map relative h-[28rem] overflow-hidden rounded-3xl border border-line sm:h-[34rem]">
+      <div className="nran-map relative z-0 h-[28rem] overflow-hidden rounded-3xl border border-line sm:h-[34rem]">
         <MapContainer
-          center={armeniaCenter}
-          zoom={7}
+          bounds={bounds}
+          boundsOptions={{ padding: [36, 36], maxZoom: 8 }}
           minZoom={4}
           maxZoom={16}
           scrollWheelZoom={false}
@@ -44,7 +48,7 @@ export function DialectMap({ dialects, copy }: DialectMapProps) {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <FixSize />
+          <FitDialects bounds={bounds} />
           {selected ? (
             <FlyTo latitude={selected.latitude} longitude={selected.longitude} token={selected.id} />
           ) : null}
@@ -113,11 +117,12 @@ function DialectMarker({
   );
 }
 
-function FixSize() {
+function FitDialects({ bounds }: { bounds: L.LatLngBounds }) {
   const map = useMap();
   useEffect(() => {
     map.invalidateSize();
-  }, [map]);
+    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 8 });
+  }, [bounds, map]);
   return null;
 }
 

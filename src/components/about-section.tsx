@@ -3,7 +3,7 @@ import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/locales";
 import { team } from "@/content/team";
 
-const tones = ["#7A1B34", "#8E3048", "#641428", "#A24B55"];
+const tones = ["#8B1A28", "#A52A2A", "#5B121C", "#C0392B"];
 
 type AboutSectionProps = {
   locale: Locale;
@@ -22,23 +22,30 @@ export function AboutSection({ locale, about }: AboutSectionProps) {
 
       <div className="mt-12">
         <h3 className="font-serif text-2xl">{about.teamTitle}</h3>
-        <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <ul className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
           {team.map((member, index) => (
-            <li key={member.id} className="team-card">
-              <div className="mx-auto size-28 overflow-hidden rounded-full" style={{ background: tones[index] }}>
+            <li
+              key={member.id}
+              className="team-card w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)]"
+            >
+              <div
+                className="aspect-square overflow-hidden rounded-2xl"
+                style={{ background: tones[index % tones.length] }}
+              >
                 {member.imageSrc ? (
                   <Image
                     src={member.imageSrc}
                     alt=""
-                    width={112}
-                    height={112}
+                    width={1024}
+                    height={1024}
+                    sizes="(min-width: 640px) 30vw, 45vw"
                     className="size-full object-cover"
                   />
                 ) : (
                   <Portrait />
                 )}
               </div>
-              <p className="mt-4 font-serif text-lg">{member.name[locale]}</p>
+              <p className="mt-4 font-serif text-lg leading-snug">{member.name[locale]}</p>
             </li>
           ))}
         </ul>
